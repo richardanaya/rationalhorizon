@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148">
+  <defs>
+    <filter id="ink" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4.5" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.1" numOctaves="2" seed="4" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.45 1.58" result="mm"/>
+      <feComposite in="d" in2="mm" operator="in"/>
+    </filter>
+    <filter id="blotch" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.055" numOctaves="3" seed="9" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 1.25 -0.55" result="bb"/>
+      <feComposite in="bb" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)">
+    <path fill="#7c5f46" d="M24 142 C6 104 14 58 48 34 C74 16 108 18 128 42 C152 70 156 112 132 142 Z"/>
+  </g>
+  <g filter="url(#blotch)">
+    <path fill="#000000" d="M24 142 C6 104 14 58 48 34 C74 16 108 18 128 42 C152 70 156 112 132 142 Z"/>
+  </g>
+  <g fill="#271e17" opacity="0.28">
+    <ellipse cx="58" cy="96" rx="1.2" ry="2.4"/>
+    <ellipse cx="74" cy="108" rx="1.1" ry="2"/>
+    <ellipse cx="92" cy="92" rx="1.2" ry="2.2"/>
+  </g>
+  <circle cx="104" cy="62" r="8" fill="#fcf6e0"/>
+  <circle cx="107.4" cy="62.6" r="3.5" fill="#271e17"/>
+  <circle cx="124" cy="58" r="8" fill="#fcf6e0"/>
+  <circle cx="127.4" cy="58.6" r="3.5" fill="#271e17"/>
+</svg>

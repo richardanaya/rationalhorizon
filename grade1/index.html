@@ -3,13 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3ecd2">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <title>Grade 1 - Rational Horizon Academy</title>
     <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
+<body id="top" class="page-grade">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <svg class="ink-filters" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="rough" x="-8%" y="-60%" width="116%" height="220%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w"/>
+                <feDisplacementMap in="SourceGraphic" in2="w" scale="3.2"/>
+            </filter>
+        </defs>
+    </svg>
     <nav class="top-nav">
         <a href="../index.html" class="home-logo">RH</a>
-        <a href="../index.html#about" class="about-link">About</a>
+        <a href="../about.html" class="about-link">About</a>
     </nav>
     <header>
         <h1>Grade 1: The Adventure Begins</h1>
@@ -17,9 +28,16 @@
         <nav>
             <a href="../index.html" class="nav-link">← Back to Home</a>
         </nav>
+        <p class="stage-line">Five paths. We take them one at a time.</p>
+        <figure class="stage">
+            <img class="fig fig-beetle" src="../art/beetle.svg" width="200" height="100" alt="A low beetle glancing to the side.">
+            <img class="fig fig-moth" src="../art/moth.svg" width="160" height="200" alt="A tall thin moth with two pale eyes.">
+            <img class="fig fig-mark" src="../art/triangle.svg" width="90" height="78" alt="A small red triangle.">
+            <div class="ground" aria-hidden="true"></div>
+        </figure>
     </header>
 
-    <main>
+    <main id="content">
         <section class="grade-overview">
             <h2>Building the Foundation</h2>
             <p>
@@ -59,32 +77,32 @@
         <section class="subjects">
             <h3>Subject Areas</h3>
             <div class="subject-grid">
-                <a href="math/index.html" class="subject-card">
-                    <h4>🔢 Mathematics</h4>
+                <a href="math/index.html" class="subject-card subject-math">
+                    <h4><img class="subject-icon" src="../art/icon-math.svg" alt="">Mathematics</h4>
                     <p><strong>Focus:</strong> Counting to 100, addition and subtraction within 20, understanding place value, measuring length, and identifying basic shapes. Students use manipulatives and real objects to build number sense.</p>
                     <span class="weeks">36 weeks</span>
                 </a>
                 
-                <a href="reading/index.html" class="subject-card">
-                    <h4>📖 Reading</h4>
+                <a href="reading/index.html" class="subject-card subject-reading">
+                    <h4><img class="subject-icon" src="../art/icon-reading.svg" alt="">Reading</h4>
                     <p><strong>Focus:</strong> Master all letter sounds, blend consonants and vowels, read 100+ sight words automatically, and decode simple sentences. Students progress from sounding out words to reading fluently.</p>
                     <span class="weeks">36 weeks</span>
                 </a>
                 
-                <a href="science/index.html" class="subject-card">
-                    <h4>🔬 Science</h4>
+                <a href="science/index.html" class="subject-card subject-science">
+                    <h4><img class="subject-icon" src="../art/icon-science.svg" alt="">Science</h4>
                     <p><strong>Focus:</strong> Observe and describe plants, animals, weather, and basic properties of matter. Students learn to ask questions, make predictions, and record simple observations about the world around them.</p>
                     <span class="weeks">36 weeks</span>
                 </a>
                 
-                <a href="social-studies/index.html" class="subject-card">
-                    <h4>🇺🇸 Social Studies</h4>
+                <a href="social-studies/index.html" class="subject-card subject-social">
+                    <h4><img class="subject-icon" src="../art/icon-social.svg" alt="">Social Studies</h4>
                     <p><strong>Focus:</strong> Learn American symbols (flag, eagle, Liberty Bell), basic map skills, community helpers, and simple rules and laws. Students understand how families, schools, and communities work together.</p>
                     <span class="weeks">36 weeks</span>
                 </a>
                 
-                <a href="literature/index.html" class="subject-card">
-                    <h4>📚 Literature</h4>
+                <a href="literature/index.html" class="subject-card subject-literature">
+                    <h4><img class="subject-icon" src="../art/icon-literature.svg" alt="">Literature</h4>
                     <p><strong>Focus:</strong> Listen to and discuss classic tales, American folk stories, and simple chapter books. Students learn to identify characters, settings, and plot while building vocabulary and comprehension skills.</p>
                     <span class="weeks">36 weeks</span>
                 </a>
@@ -467,6 +485,12 @@
     </main>
 
     <footer>
+        <div class="footer-gaze">
+            <span class="eye" aria-hidden="true"></span>
+            <span class="eye" aria-hidden="true"></span>
+            <a class="to-top" href="#top">Back to top</a>
+        </div>
+
         <p>&copy; 2025 Rational Horizon Academy. Building independent thinkers, one day at a time.</p>
     </footer>
 </body>

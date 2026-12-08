@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3ecd2">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>About - Rational Horizon Academy</title>
     <meta name="description" content="Learn about Rational Horizon Academy, created by Richard Anaya to provide his daughter with an education that cultivates independent thought and reason.">
     
@@ -11,18 +13,27 @@
     <meta property="og:url" content="https://rationalhorizon.com/about.html">
     <meta property="og:title" content="About - Rational Horizon Academy">
     <meta property="og:description" content="Learn about Rational Horizon Academy, created by Richard Anaya to provide his daughter with an education that cultivates independent thought and reason.">
-    <meta property="og:image" content="https://richardanaya.github.io/rationalhorizon/rational_horizon.png">
+    <meta property="og:image" content="https://rationalhorizon.com/og.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://rationalhorizon.com/about.html">
     <meta property="twitter:title" content="About - Rational Horizon Academy">
     <meta property="twitter:description" content="Learn about Rational Horizon Academy, created by Richard Anaya to provide his daughter with an education that cultivates independent thought and reason.">
-    <meta property="twitter:image" content="https://richardanaya.github.io/rationalhorizon/rational_horizon.png">
+    <meta property="twitter:image" content="https://rationalhorizon.com/og.png">
     
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="about-page">
+<body id="top" class="about-page page-parent">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <svg class="ink-filters" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="rough" x="-8%" y="-60%" width="116%" height="220%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w"/>
+                <feDisplacementMap in="SourceGraphic" in2="w" scale="3.2"/>
+            </filter>
+        </defs>
+    </svg>
     <nav class="top-nav">
         <a href="index.html" class="home-logo">RH</a>
         <a href="about.html" class="about-link">About</a>
@@ -32,7 +43,7 @@
         <h1>About Rational Horizon Academy</h1>
     </header>
 
-    <main>
+    <main id="content">
         <section class="about-content">
             <h2>A Father's Vision</h2>
             <p>
@@ -60,14 +71,19 @@
                 and genuine happiness.
             </p>
 
-            <br>
             <p>
-                <a href="index.html">← Back to Curriculum</a>
+                <a href="index.html" class="nav-link">← Back to Curriculum</a>
             </p>
         </section>
     </main>
 
     <footer>
+        <div class="footer-gaze">
+            <span class="eye" aria-hidden="true"></span>
+            <span class="eye" aria-hidden="true"></span>
+            <a class="to-top" href="#top">Back to top</a>
+        </div>
+
         <p>&copy; 2025 Rational Horizon Academy. Empowering minds through reason.</p>
     </footer>
 </body>

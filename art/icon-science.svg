@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 140">
+  <defs>
+    <filter id="ink" x="-16%" y="-8%" width="132%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="40" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="5" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.52" result="mm"/>
+      <feComposite in="d" in2="mm" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)">
+    <path fill="#7f7855" d="M34 132 C32 96 22 62 8 16 C28 48 36 90 40 132 Z"/>
+    <path fill="#533a28" d="M42 132 C46 90 58 58 78 22 C62 64 58 100 54 132 Z"/>
+    <ellipse cx="22" cy="18" rx="5" ry="7" fill="#b49a7c"/>
+  </g>
+</svg>

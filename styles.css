@@ -1,432 +1,898 @@
+/* Rational Horizon — picture-book register.
+   One stylesheet. Self-hosted OFL fonts in /fonts. No build step. */
+
+@font-face {
+    font-family: "Josefin Sans";
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url("fonts/josefin-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Andika";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/andika-latin-400.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Andika";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/andika-latin-700.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Source Serif 4";
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("fonts/source-serif-4-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Patrick Hand";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/patrick-hand-latin-400.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --paper: #f3ecd2;
+    --paper-hi: #fcf6e0;
+    --paper-lo: #e0d8c1;
+    --paper-white: #fffdf4;
+    --ink: #271e17;
+    --bark: #533a28;
+    --fur: #7c5f46;
+    --hide: #957a5d;
+    --sand: #b49a7c;
+    --stone: #c3c0bc;
+    --hat-red: #e8524a;
+    --hat-red-deep: #c6423a;
+    --hat-red-ink: #a8332c;
+    --clay: #b06958;
+    --clay-deep: #73382d;
+    --clay-wash: #e9d4c0;
+    --fish-gold: #d7ba92;
+    --sea: #0c0e0b;
+    --sea-mid: #333628;
+    --sea-text: #b3cdc7;
+    --dust: #9c9686;
+    --weed: #7f7855;
+    --font-display: "Josefin Sans", "Jost", "Century Gothic", sans-serif;
+    --font-read: "Andika", "Atkinson Hyperlegible", "Trebuchet MS", sans-serif;
+    --font-parent: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+    --font-hand: "Patrick Hand", "Comic Sans MS", cursive;
+    --radius: 1.2rem 1rem 1.4rem 1rem / 1rem 1.3rem 1rem 1.2rem;
+    --tap: 3.5rem;
+    --slow: 0.6s;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'Georgia', serif;
-    line-height: 1.6;
-    color: #333;
-    background-color: #fafafa;
-    position: relative;
-    margin: 0;
+html {
+    scroll-behavior: smooth;
 }
 
-.top-nav {
+body {
+    font-family: var(--font-parent);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--ink);
+    background-color: var(--paper);
+    position: relative;
+    margin: 0;
+    font-optical-sizing: auto;
+}
+
+body::before {
+    content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    background: #000;
-    padding: 1.1rem 2rem;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0.2;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 300px 300px;
+}
+
+body.page-lesson::before,
+body.page-parent::before {
+    display: none;
+}
+
+body.page-subject::before {
+    opacity: 0.12;
+}
+
+::selection {
+    background: var(--fish-gold);
+    color: var(--ink);
+}
+
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 4px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 80;
+    background: var(--ink);
+    color: var(--paper-hi);
+    font-family: var(--font-read);
+    font-size: 1.1rem;
+    padding: 0.7rem 1.1rem;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 0.6rem;
+}
+
+.ink-filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* Navigation — paper strip, not a black bar */
+
+.top-nav {
+    position: relative;
+    background: transparent;
+    padding: 0.75rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    gap: 1rem;
+    z-index: 2;
+}
+
+.home-logo,
+.about-link {
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    min-height: var(--tap);
+    display: inline-flex;
+    align-items: center;
 }
 
 .home-logo {
-    text-decoration: none;
-    font-family: 'Georgia', serif;
-    font-size: 1.8rem;
     font-weight: 300;
-    color: white;
-    transition: transform 0.2s ease;
-}
-
-.home-logo:hover {
-    transform: scale(1.05);
+    font-size: 1.35rem;
+    letter-spacing: 0.22em;
 }
 
 .about-link {
-    text-decoration: none;
-    font-family: 'Georgia', serif;
-    font-size: 1rem;
-    font-weight: 300;
-    color: white;
-    transition: color 0.2s ease;
+    font-size: 0.95rem;
+    padding: 0 0.4rem;
 }
 
+.home-logo:hover,
 .about-link:hover {
-    color: #ccc;
+    color: var(--hat-red-ink);
 }
+
+/* Masthead */
 
 header {
     background: transparent;
-    color: #333;
-    padding: 0;
-    margin: 0;
+    color: var(--ink);
     text-align: center;
+    padding: 0.5rem 1.25rem 0;
+    max-width: 62rem;
+    margin: 0 auto;
 }
 
-.logo-container {
+.page-home header {
+    padding-top: 1.25rem;
+}
+
+header h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 4.7vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--hat-red);
+    margin: 0 auto 0.7rem;
+    max-width: 18em;
+}
+
+.page-home header h1 {
+    font-size: clamp(2.15rem, 8.2vw, 4.5rem);
+    letter-spacing: 0.12em;
+    line-height: 0.98;
+    max-width: 9em;
+}
+
+.tagline {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(0.92rem, 2.1vw, 1.02rem);
+    letter-spacing: 0.1em;
+    text-wrap: balance;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--ink);
+    opacity: 1;
+    max-width: 38rem;
+    margin: 0.35rem auto 0;
+}
+
+.stage-line {
+    font-family: var(--font-read);
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 28rem;
+    margin: 1.25rem auto 0;
+}
+
+.hand-note {
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: var(--bark);
+}
+
+.stage {
     position: relative;
-    margin: 0;
-    margin-top: 80px;
-    margin-bottom: 1.5rem;
-    background: #2C2C34;
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
+    height: clamp(11rem, 32vw, 16rem);
+    margin: 0.75rem auto 0.5rem;
+    max-width: 44rem;
 }
 
-.header-logo {
+.stage .ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1rem;
+    height: 2px;
+    background: var(--ink);
+    opacity: 0.85;
+    filter: url("#rough");
+}
+
+.stage .fig {
+    position: absolute;
+    bottom: 1rem;
     display: block;
-    max-width: 600px;
-    width: 100%;
+    height: auto;
+}
+
+.stage .fig-pebble {
+    left: 2%;
+    width: min(30%, 9.5rem);
+}
+
+.stage .fig-bird {
+    left: 34%;
+    width: min(16%, 5.6rem);
+}
+
+.stage .fig-beetle {
+    left: 4%;
+    width: min(42%, 13rem);
+}
+
+.stage .fig-moth {
+    left: 48%;
+    width: min(22%, 7rem);
+}
+
+.stage .fig-mark {
+    right: 9%;
+    width: min(12%, 4rem);
+}
+
+.spot {
+    margin: 1.25rem auto 0.25rem;
+    width: min(100%, 22rem);
+}
+
+.spot img {
+    display: block;
+    max-width: 100%;
+    max-height: 8.5rem;
+    width: auto;
     height: auto;
     margin: 0 auto;
 }
 
-.nav-link {
-    color: #3498db;
-    text-decoration: none;
-    font-size: 1rem;
-    margin-top: 1rem;
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    border: 1px solid #3498db;
-    border-radius: 4px;
-    transition: background-color 0.2s;
+.stage .hand-note {
+    position: absolute;
+    top: 0.15rem;
+    right: 2%;
+    max-width: 9.5rem;
+    text-align: right;
 }
 
-.nav-link:hover {
-    background-color: #3498db;
-    color: white;
+.subject-icon {
+    width: 4.75rem;
+    height: 3.15rem;
+    display: block;
+    margin-bottom: 0.8rem;
+    object-fit: contain;
+    object-position: left center;
 }
 
-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-    font-weight: 300;
-}
-
-.tagline {
-    font-size: 1.4rem;
-    opacity: 0.9;
-    font-style: italic;
-}
+/* Page column */
 
 main {
-    max-width: 1200px;
+    max-width: 68rem;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 1.75rem 1.5rem 3.5rem;
 }
 
-body:not(.index-page) main {
-    padding-top: calc(80px + 2rem);
+.page-subject main {
+    max-width: 46rem;
 }
 
-body:not(.index-page) header {
-    padding-top: calc(80px + 2rem);
-}
-
-ul:not(.capabilities-list) {
-    padding-left: 2rem;
-    margin: 1rem 0;
-}
-
-ul:not(.capabilities-list) li {
-    margin-bottom: 0.8rem;
-    line-height: 1.6;
-    padding-left: 0.5rem;
+.page-lesson main,
+.page-parent main {
+    max-width: 42rem;
 }
 
 section {
     margin-bottom: 3rem;
 }
 
+.page-home section,
+.page-grade section {
+    margin-bottom: 3.5rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
 h2 {
-    color: #2c3e50;
-    font-size: 2rem;
-    margin-bottom: 1rem;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    color: var(--bark);
+    margin: 0 0 1rem;
 }
 
 h3 {
-    color: #34495e;
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid #3498db;
-    padding-bottom: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    color: var(--bark);
+    margin: 0 0 0.85rem;
+    border-bottom: 0;
+    padding-bottom: 0;
 }
 
-h4 {
-    color: #2c3e50;
-    margin-bottom: 0.5rem;
+h4,
+h5 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    color: var(--bark);
+    margin: 0 0 0.65rem;
 }
 
-.hero {
+.page-subject h2,
+.page-subject h3,
+.page-lesson h2,
+.page-lesson h3,
+.page-lesson h4,
+.page-lesson h5,
+.page-parent h2,
+.page-parent h3,
+.page-parent h4 {
+    font-family: var(--font-parent);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--bark);
+}
+
+.page-lesson header h1,
+.page-subject header h1,
+.page-parent header h1,
+.page-grade header h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hat-red);
+}
+
+strong {
+    font-weight: 700;
+}
+
+a {
+    color: var(--hat-red-ink);
+    text-underline-offset: 0.16em;
+}
+
+.page-lesson main a,
+.page-parent main a,
+.page-subject main a {
+    color: var(--bark);
+}
+
+.top-nav a,
+.grade-card,
+.subject-card,
+.nav-link,
+.week-link,
+.day-links a,
+.to-top {
+    text-decoration: none;
+}
+
+.page-lesson .supplemental-resources a,
+.page-lesson .library-books a,
+.page-lesson .youtube-resources a,
+.page-parent .about-content a {
+    text-decoration: underline;
+}
+
+/* Quiet actions */
+
+.nav-link,
+.week-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: var(--tap);
+    padding: 0.7rem 1.35rem;
+    margin-top: 1.1rem;
+    color: var(--ink);
+    background: transparent;
+    font-family: var(--font-read);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.3;
     text-align: center;
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    margin-bottom: 2rem;
+    position: relative;
+    isolation: isolate;
+    max-width: 100%;
+    transition: transform var(--slow) ease;
 }
 
-.curriculum-philosophy ul {
-    background: white;
-    padding: 2rem 2.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    margin-left: 0;
-    padding-left: 3rem;
+.nav-link::before,
+.week-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--paper-lo);
+    border-radius: var(--radius);
+    filter: url("#rough");
+    transition: background var(--slow) ease;
 }
 
-.curriculum-philosophy li {
-    margin-bottom: 1rem;
-    padding-left: 0.5rem;
+.nav-link:hover,
+.week-link:hover {
+    transform: translateY(2px);
+    color: var(--ink);
+}
+
+.nav-link:hover::before,
+.week-link:hover::before {
+    background: #d4cbb4;
+}
+
+/* Layout pieces that used to be white cards */
+
+.hero,
+.curriculum-philosophy,
+.curriculum-structure,
+.about-content,
+.grade-overview,
+.subject-overview,
+.weekly-structure,
+.objectivist-principles {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+.hero p,
+.grade-overview > p,
+.about-content > p,
+.subject-overview > p {
+    max-width: 62ch;
+}
+
+.page-home .hero p,
+.page-grade .grade-overview > p {
+    font-family: var(--font-read);
+    font-size: 1.3rem;
+    line-height: 1.55;
+}
+
+.curriculum-philosophy ul,
+.orientation-steps ul,
+.lesson-materials ul,
+.lesson-assessment ul {
+    padding-left: 1.35rem;
+    margin: 0.6rem 0 1rem;
+}
+
+ul:not(.capabilities-list):not(.day-links) {
+    padding-left: 1.35rem;
+    margin: 0.75rem 0 1rem;
+}
+
+ul:not(.capabilities-list):not(.day-links) li {
+    margin-bottom: 0.55rem;
     line-height: 1.6;
-}
-
-.curriculum-structure {
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding-left: 0.2rem;
 }
 
 .structure-flow {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-top: 1.5rem;
+    justify-content: flex-start;
+    gap: 0.55rem 0.4rem;
+    margin-top: 1.25rem;
     flex-wrap: wrap;
 }
 
 .flow-item {
-    background: #3498db;
-    color: white;
-    padding: 0.8rem 1.5rem;
-    border-radius: 25px;
-    font-weight: 500;
+    background: var(--paper-lo);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     font-size: 0.9rem;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius);
+    min-height: 3rem;
+    display: inline-flex;
+    align-items: center;
 }
 
 .arrow {
-    font-size: 1.5rem;
-    color: #3498db;
-    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--fur);
+    font-weight: 400;
 }
 
-.progression-overview {
+.progression-overview,
+.grade-grid,
+.subject-grid,
+.principles-grid,
+.philosophy-points,
+.week-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 1.5rem;
     margin-top: 1.5rem;
 }
 
-.phase {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-left: 4px solid #3498db;
+.page-subject .progression-overview {
+    grid-template-columns: 1fr;
 }
 
-.elementary {
-    border-left-color: #e74c3c;
+.grade-card,
+.subject-card,
+.phase,
+.principle,
+.point,
+.day-structure,
+.grade-band,
+.week-entry {
+    background: var(--paper-hi);
+    color: inherit;
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
+    padding: 1.45rem 1.35rem 1.25rem;
+    position: relative;
+    border: 0;
 }
 
-.middle {
-    border-left-color: #f39c12;
-}
-
-.high {
-    border-left-color: #27ae60;
-}
-
-.grade-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-}
-
-.grade-card {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+.grade-card,
+.subject-card {
+    display: block;
     text-decoration: none;
     color: inherit;
-    transition: transform 0.2s, box-shadow 0.2s;
-    position: relative;
+    min-height: 11rem;
+    transition: transform var(--slow) ease, box-shadow var(--slow) ease;
 }
 
-.grade-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+a.grade-card:hover,
+a.subject-card:hover,
+a.week-entry:hover {
+    transform: translateY(2px);
+    box-shadow: 0 0.2rem 0 var(--paper-lo);
+    color: inherit;
 }
 
-.grade-card h4 {
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-    color: #2c3e50;
+.grade-card h4,
+.subject-card h4,
+.week-entry h4,
+.phase h4,
+.principle h4,
+.point h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bark);
+    font-size: 1.15rem;
 }
 
-.grade-card p {
-    color: #7f8c8d;
-    margin-bottom: 1rem;
+.grade-card p,
+.subject-card p {
+    font-family: var(--font-read);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
 }
 
-.duration {
+.phase p,
+.principle p,
+.point p,
+.day-structure p,
+.grade-band p,
+.week-entry p {
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+}
+
+.week-entry p {
+    margin-bottom: 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+.week-entry h4 {
+    color: var(--bark);
+}
+
+.week-entry strong {
+    color: var(--bark);
+    font-weight: 600;
+}
+
+.duration,
+.subject-card .weeks {
     display: block;
-    font-size: 0.85rem;
-    color: #95a5a6;
-    margin-bottom: 0.5rem;
+    font-family: var(--font-read);
+    font-size: 1rem;
+    color: var(--fur);
+    margin: 0.35rem 0 0.7rem;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
 }
 
 .status {
     display: inline-block;
-    padding: 0.3rem 0.8rem;
-    border-radius: 15px;
-    font-size: 0.8rem;
-    font-weight: 500;
+    margin-top: 0.35rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.3;
 }
 
 .available .status {
-    background: #27ae60;
-    color: white;
+    background: var(--fish-gold);
+    color: var(--ink);
+}
+
+.grade-card.available::after {
+    content: "";
+    position: absolute;
+    right: 1.1rem;
+    top: 1rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    background: var(--hat-red);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .coming-soon {
-    opacity: 0.7;
+    opacity: 1;
+    background: transparent;
+    box-shadow: none;
+    border: 2px dashed var(--stone);
+    cursor: default;
 }
 
 .coming-soon .status {
-    background: #bdc3c7;
-    color: #7f8c8d;
+    background: transparent;
+    color: var(--fur);
 }
 
 .coming-soon:hover {
     transform: none;
-    cursor: default;
+    box-shadow: none;
 }
 
-footer {
-    background: #2c3e50;
-    color: white;
-    text-align: center;
-    padding: 1.5rem;
-    margin-top: 3rem;
+.coming-soon h4,
+.coming-soon p,
+.coming-soon .duration {
+    color: var(--fur);
+}
+
+/* One week-card, used on subject landings. The old sheet defined it twice. */
+
+.week-card {
+    display: block;
+    background: var(--paper-hi);
+    color: inherit;
+    text-decoration: none;
+    padding: 1.5rem 1.4rem 1.35rem;
+    margin: 0 0 1.5rem;
+    min-height: 0;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
+    position: relative;
+}
+
+.week-card h3,
+.week-card h5 {
+    font-family: var(--font-parent);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--bark);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin-bottom: 0.65rem;
+    border: 0;
+}
+
+.week-card p,
+.week-goal,
+.week-summary {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+.week-card h5 a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.week-card.no-content {
+    opacity: 1;
+    background: transparent;
+    box-shadow: none;
+    border: 2px dashed var(--stone);
+}
+
+.week-card.no-content h5,
+.week-card.no-content h3,
+.week-card.no-content p {
+    color: var(--fur);
+}
+
+.week-card.has-content h3,
+.week-card.has-content h5 {
+    color: var(--bark);
+}
+
+.weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.weeks-grid .week-card {
     margin-bottom: 0;
 }
 
-.grade-stats {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin-top: 1.5rem;
-}
-
-.stat {
-    text-align: center;
-}
-
-.stat .number {
-    display: block;
-    font-size: 2rem;
-    font-weight: bold;
-    color: #3498db;
-}
-
-.stat .label {
-    display: block;
-    font-size: 0.9rem;
-    color: #7f8c8d;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.subject-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-}
-
-.subject-card {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.2s, box-shadow 0.2s;
-    border-left: 4px solid #3498db;
-}
-
-.subject-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-}
-
-.subject-card h4 {
-    margin-bottom: 0.8rem;
-    color: #2c3e50;
-}
-
-.subject-card .weeks {
-    display: block;
-    font-size: 0.8rem;
-    color: #95a5a6;
-    margin-top: 1rem;
-    font-weight: 500;
-}
-
 .week-pattern {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background: var(--paper-hi);
+    padding: 0.4rem 1.3rem;
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
     margin-top: 1rem;
 }
 
 .day {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #ecf0f1;
+    padding: 0.85rem 0;
+    border-bottom: 2px solid var(--paper-lo);
 }
 
 .day:last-child {
-    border-bottom: none;
+    border-bottom: 0;
 }
 
-.principles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+.grade-stats {
+    display: flex;
+    justify-content: flex-start;
+    gap: 2.5rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
 }
 
-.principle {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-top: 3px solid #e74c3c;
+.stat .number {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    line-height: 1;
 }
 
-.principle h4 {
-    color: #e74c3c;
-    margin-bottom: 0.8rem;
+.stat .label {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fur);
 }
 
 .key-capabilities {
-    background: #f8f9fa;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin: 1.5rem 0;
-    border-left: 4px solid #27ae60;
+    background: transparent;
+    padding: 0;
+    margin: 1.75rem 0;
+    border: 0;
 }
 
 .key-capabilities h3 {
-    color: #27ae60;
-    border-bottom: none;
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
+    color: var(--bark);
+    margin-bottom: 0.8rem;
 }
 
 .capabilities-list {
@@ -436,259 +902,90 @@ footer {
 }
 
 .capabilities-list li {
-    padding: 1rem 0 1rem 2rem;
-    border-bottom: 1px solid #e9ecef;
+    padding: 0.85rem 0 0.85rem 1.6rem;
+    border-bottom: 2px solid var(--paper-lo);
     position: relative;
-    line-height: 1.6;
+    line-height: 1.55;
 }
 
-.capabilities-list li:before {
-    content: "✓";
+.capabilities-list li::before {
+    content: "";
     position: absolute;
-    left: 0.5rem;
-    color: #27ae60;
-    font-weight: bold;
-    font-size: 1.2rem;
+    left: 0;
+    top: 1.05rem;
+    width: 0.7rem;
+    height: 0.65rem;
+    background: var(--ink);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .capabilities-list li:last-child {
-    border-bottom: none;
+    border-bottom: 0;
 }
 
-.subject-overview {
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    margin-bottom: 2rem;
+.example-structure,
+.general-structure,
+.weekly-rhythm {
+    margin-top: 1.1rem;
 }
 
-.quarter {
-    margin-bottom: 3rem;
+.example-structure h5,
+.general-structure h4,
+.weekly-rhythm h4 {
+    font-family: var(--font-parent);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--bark);
 }
 
-.quarter h4 {
-    background: linear-gradient(135deg, #3498db, #2980b9);
-    color: white;
-    padding: 1rem 1.5rem;
-    margin: 0 0 1.5rem 0;
-    border-radius: 8px;
-    font-size: 1.2rem;
-}
-
-.weeks-grid {
+.week-overview {
+    margin-top: 1.25rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1rem;
-}
-
-.week-card {
-    background: white;
-    padding: 1.25rem;
-    border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    border-left: 3px solid #e74c3c;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.week-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-}
-
-.week-card h5 {
-    color: #2c3e50;
-    margin-bottom: 0.75rem;
-    font-size: 1rem;
-    line-height: 1.3;
-}
-
-.week-card h5 a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.week-card h5 a:hover {
-    color: #3498db;
-}
-
-.week-card p {
-    color: #555;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    margin: 0;
-}
-
-.week-card.no-content {
-    opacity: 0.5;
-    background: #f5f5f5;
-    color: #999;
-}
-
-.week-card.no-content h5 {
-    color: #999;
-}
-
-.week-card.no-content p {
-    color: #aaa;
-}
-
-.week-card.has-content {
-    border-left: 4px solid #27ae60;
-}
-
-.week-card.has-content h5 {
-    color: #27ae60;
-}
-
-.philosophy-points {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
-    margin-top: 1.5rem;
 }
 
-.point {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-top: 3px solid #3498db;
+.section-intro {
+    max-width: 65ch;
+    margin: 0 0 0.5rem;
 }
 
-.point h4 {
-    color: #3498db;
-    margin-bottom: 0.8rem;
-    font-size: 1.1rem;
-}
-
-.point p {
-    color: #666;
-    line-height: 1.5;
+.weekly-overview {
+    padding: 0;
+    max-width: none;
     margin: 0;
 }
 
-@media (max-width: 768px) {
-    body {
-        overflow-x: hidden;
-    }
-    
-    header h1 {
-        font-size: 2rem;
-    }
-    
-    main {
-        padding: 1rem;
-    }
-    
-    .header-logo {
-        max-width: 100%;
-        padding: 0;
-    }
-    
-    .logo-container {
-        margin-top: 70px;
-        margin-bottom: 0;
-        padding-left: 0;
-        padding-right: 0;
-        margin-left: 0;
-        margin-right: 0;
-        width: 100%;
-        background: #2C2C34;
-    }
-    
-    .tagline {
-        margin-top: 1.5rem;
-        font-size: 1.1rem;
-    }
-    
-    .structure-flow {
-        flex-direction: column;
-    }
-    
-    .arrow {
-        transform: rotate(90deg);
-    }
-}
-/* ============================================================================
-   LESSON PAGES - Grade 1 Curriculum Content
-   ============================================================================ */
+/* Lesson pages — parent register, flat paper, no texture under the words */
 
-/* Week Overview Cards (Subject Landing Pages) */
-.week-card {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+.week-intro,
+.lesson-day,
+.week-wrapup {
+    background: var(--paper-hi);
+    padding: 1.5rem 1.35rem;
     margin-bottom: 1.5rem;
-    border-left: 4px solid #3498db;
-    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
+    border: 0;
 }
 
-.week-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+.lesson-day h2,
+.week-wrapup h3 {
+    color: var(--bark);
+    border-bottom: 0;
+    padding-bottom: 0;
 }
 
-.week-card h3 {
-    color: #2c3e50;
-    margin-bottom: 0.8rem;
-}
-
-.week-goal {
-    color: #555;
-    margin: 0.8rem 0;
-}
-
-.week-summary {
-    color: #666;
-    line-height: 1.5;
+.lesson-duration,
+.resource-note,
+.prompt-usage,
+.library-note {
+    color: var(--bark);
+    font-size: 1.05rem;
+    font-style: normal;
     margin-bottom: 1rem;
 }
 
-.week-link {
-    display: inline-block;
-    color: #3498db;
-    text-decoration: none;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    border: 1px solid #3498db;
-    border-radius: 4px;
-    transition: all 0.2s;
-    margin-top: 0.5rem;
-}
-
-.week-link:hover {
-    background-color: #3498db;
-    color: white;
-}
-
-/* Daily Lesson Sections (Week Pages) */
-.lesson-day {
-    background: white;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-left: 4px solid #27ae60;
-}
-
-.lesson-day h2 {
-    color: #27ae60;
-    margin-bottom: 0.5rem;
-    border-bottom: 2px solid #27ae60;
-    padding-bottom: 0.5rem;
-}
-
-.lesson-duration {
-    color: #7f8c8d;
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
-    font-style: italic;
-}
-
-/* Lesson Components */
 .lesson-objective,
 .lesson-materials,
 .lesson-procedure,
@@ -696,7 +993,7 @@ footer {
 .supplemental-resources,
 .materials-substitutions,
 .extension-activities {
-    margin: 1.5rem 0;
+    margin: 1.35rem 0;
 }
 
 .lesson-objective h3,
@@ -706,93 +1003,65 @@ footer {
 .supplemental-resources h3,
 .materials-substitutions h4,
 .extension-activities h4 {
-    color: #2c3e50;
-    margin-bottom: 0.8rem;
+    color: var(--bark);
+    margin-bottom: 0.55rem;
 }
 
 .lesson-objective {
-    background: #f0f8ff;
-    padding: 1rem;
-    border-left: 3px solid #3498db;
-    border-radius: 4px;
+    background: var(--paper-lo);
+    padding: 1rem 1.1rem;
+    border: 0;
+    border-radius: var(--radius);
 }
 
 .lesson-objective strong {
-    color: #2c3e50;
+    color: var(--ink);
 }
 
-.lesson-materials ul,
-.lesson-assessment ul {
-    list-style: disc;
-    margin-left: 1.5rem;
-}
-
-.lesson-materials li,
-.lesson-assessment li {
-    margin-bottom: 0.5rem;
-    line-height: 1.6;
-}
-
-/* Materials Substitutions */
 .materials-substitutions {
-    background: #fff9e6;
-    padding: 1rem;
-    border-left: 3px solid #f39c12;
-    border-radius: 4px;
+    background: var(--clay-wash);
+    padding: 1rem 1.1rem;
+    border: 0;
+    border-radius: var(--radius);
+}
+
+.materials-substitutions h4,
+.materials-substitutions strong {
+    color: var(--clay-deep);
 }
 
 .materials-substitutions ul {
-    list-style: none;
+    list-style: disc;
     margin-left: 0;
+    padding-left: 1.2rem;
 }
 
-.materials-substitutions li {
-    margin-bottom: 0.5rem;
-}
-
-.materials-substitutions strong {
-    color: #e67e22;
-}
-
-/* Procedure Parts */
 .procedure-part {
-    margin: 1rem 0;
-    padding: 1rem;
-    background: #f8f9fa;
-    border-radius: 4px;
+    margin: 0.5rem 0;
+    padding: 0.9rem 0;
+    background: transparent;
+    border-radius: 0;
+    border-top: 2px solid var(--paper-lo);
 }
 
 .procedure-part h4,
 .procedure-part h5 {
-    color: #2c3e50;
-    margin-bottom: 0.5rem;
+    color: var(--bark);
+    margin-bottom: 0.4rem;
 }
 
-.procedure-part p {
-    line-height: 1.6;
-    color: #555;
-}
-
-/* Assessment Section */
 .lesson-assessment {
-    background: #e8f5e9;
-    padding: 1rem;
-    border-left: 3px solid #27ae60;
-    border-radius: 4px;
+    background: #f4ead4;
+    padding: 1rem 1.1rem;
+    border: 0;
+    border-radius: var(--radius);
 }
 
-/* Supplemental Resources */
 .supplemental-resources {
-    background: #f5f5f5;
-    padding: 1.5rem;
-    border-radius: 8px;
-    border: 1px dashed #95a5a6;
-}
-
-.resource-note {
-    color: #7f8c8d;
-    font-style: italic;
-    margin-bottom: 1rem;
+    background: transparent;
+    padding: 1.2rem 1.1rem;
+    border-radius: var(--radius);
+    border: 2px dashed var(--stone);
 }
 
 .youtube-resources,
@@ -804,304 +1073,336 @@ footer {
 .youtube-resources h4,
 .midjourney-prompts h4,
 .library-books h4 {
-    color: #2c3e50;
-    font-size: 1rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
 }
 
 .youtube-resources ul,
 .library-books ul {
     list-style: none;
     margin-left: 0;
+    padding-left: 0;
 }
 
 .youtube-resources li,
 .library-books li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.55rem;
     padding-left: 1.5rem;
     position: relative;
 }
 
-.youtube-resources li:before {
-    content: "▶";
+.youtube-resources li::before {
+    content: "";
     position: absolute;
     left: 0;
-    color: #e74c3c;
+    top: 0.4rem;
+    width: 0.7rem;
+    height: 0.65rem;
+    background: var(--ink);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.library-books li:before {
-    content: "📚";
+.library-books li::before {
+    content: "";
     position: absolute;
     left: 0;
+    top: 0.25rem;
+    width: 0.72rem;
+    height: 0.9rem;
+    border: 2px solid var(--bark);
+    border-radius: 1px 4px 2px 2px;
+    background: var(--paper-hi);
 }
 
 .midjourney-prompts code {
     display: block;
-    background: #2c3e50;
-    color: #ecf0f1;
+    background: var(--paper-lo);
+    color: var(--ink);
     padding: 1rem;
-    border-radius: 4px;
-    font-family: 'Courier New', monospace;
-    font-size: 0.9rem;
+    border-radius: 0.7rem;
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
     white-space: pre-wrap;
-    word-wrap: break-word;
+    overflow-wrap: anywhere;
     margin: 0.5rem 0;
-}
-
-.prompt-usage,
-.library-note {
-    font-size: 0.9rem;
-    color: #7f8c8d;
-    margin-top: 0.5rem;
-}
-
-/* Week Intro and Navigation */
-.week-intro {
-    background: white;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.week-navigation {
-    margin-top: 1.5rem;
 }
 
 .day-links {
     list-style: none;
     padding: 0;
+    margin: 0.5rem 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
 }
 
 .day-links li a {
-    display: block;
-    padding: 0.8rem;
-    background: #3498db;
-    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    padding: 0.75rem 0.9rem;
+    background: var(--paper-lo);
+    color: var(--ink);
     text-decoration: none;
-    border-radius: 4px;
-    transition: background 0.2s;
+    border-radius: var(--radius);
+    font-family: var(--font-read);
+    font-size: 1.05rem;
+    line-height: 1.35;
     text-align: center;
+    transition: background var(--slow) ease, transform var(--slow) ease;
 }
 
 .day-links li a:hover {
-    background: #2980b9;
+    background: #d4cbb4;
+    color: var(--ink);
+    transform: translateY(2px);
 }
 
-/* Week Wrap-up */
-.week-wrapup {
-    background: #e8f5e9;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin-top: 2rem;
-    border-left: 4px solid #27ae60;
-}
-
-.week-wrapup h3 {
-    color: #27ae60;
-    margin-bottom: 0.8rem;
-}
-
-/* Teacher Orientation Section */
 .teacher-orientation {
-    background: #fff3cd;
-    padding: 2rem;
-    border-radius: 8px;
+    background: var(--clay-wash);
+    padding: 1.5rem 1.35rem;
+    border-radius: var(--radius);
     margin: 2rem 0;
-    border-left: 4px solid #f39c12;
+    border: 0;
+    color: var(--ink);
 }
 
-.teacher-orientation h2 {
-    color: #856404;
-    margin-bottom: 1rem;
-}
-
+.teacher-orientation h2,
+.teacher-orientation h3,
 .orientation-steps h3 {
-    color: #856404;
-    margin: 1.5rem 0 1rem 0;
+    color: var(--clay-deep);
 }
 
-.orientation-steps ul {
-    list-style: disc;
-    margin-left: 1.5rem;
-}
-
-.orientation-steps li {
-    margin-bottom: 0.8rem;
-    line-height: 1.6;
-}
-
-/* Subject Overview (Landing Page) */
-.subject-overview {
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    margin-bottom: 2rem;
-}
-
-.weeks-overview {
-    margin: 2rem 0;
-}
-
-.week-overview {
-    margin-top: 1.5rem;
-}
-
-
-/* Responsive Styles for Lesson Pages */
-@media (max-width: 768px) {
-    .lesson-day {
-        padding: 1.5rem;
-    }
-    
-    .day-links {
-        grid-template-columns: 1fr;
-    }
-    
-    .week-card {
-        margin-bottom: 1rem;
-    }
-    
-    .procedure-part {
-        padding: 0.8rem;
-    }
-    
-    .lesson-objective,
-    .lesson-assessment,
-    .materials-substitutions {
-        padding: 0.8rem;
-    }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-    .day-links {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (min-width: 1025px) {
-    .day-links {
-        grid-template-columns: repeat(5, 1fr);
-    }
-}
-
-/* ============================================================================
-   WEEKLY OVERVIEW SECTION
-   ============================================================================ */
-
-.weekly-overview {
-    padding: 4rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.weekly-overview h3 {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    text-align: center;
-    color: #1a1a1a;
-}
-
-.section-intro {
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto 3rem auto;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: #4a4a4a;
-}
-
-.week-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+.week-wrapup {
     margin-top: 2rem;
 }
 
-/* Week Entry Cards */
-.week-entry {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 1.5rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Night band */
+
+footer {
+    background: var(--sea);
+    color: var(--sea-text);
+    text-align: center;
+    padding: 2.4rem 1.5rem 2rem;
+    margin-top: 1rem;
+    position: relative;
+    z-index: 60;
 }
 
-.week-entry:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.1;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='6' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .75  0 0 0 0 .8  0 0 0 0 .72  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 240px 240px;
 }
 
-.week-entry h4 {
-    font-size: 1.3rem;
-    margin: 0 0 1rem 0;
-    color: #0066cc;
-    font-weight: 600;
+footer p,
+footer .footer-gaze {
+    position: relative;
+    max-width: 40rem;
+    margin: 0.35rem auto;
+    font-family: var(--font-read);
+    font-size: 1.05rem;
+    line-height: 1.5;
 }
 
-.week-entry p {
-    margin: 0;
-    line-height: 1.6;
-    color: #333;
-    font-size: 1rem;
+.footer-gaze {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.8rem;
 }
 
-/* Subject name emphasis (using <strong> tags) */
-.week-entry strong {
-    color: #0066cc;
-    font-weight: 600;
+.to-top {
+    color: var(--sea-text);
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    min-height: var(--tap);
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.4rem;
 }
 
-/* Responsive Layout */
+.to-top:hover {
+    color: var(--paper-hi);
+}
 
-/* Tablet: 2 columns */
-@media (min-width: 768px) {
-    .week-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
+footer a,
+.page-home footer a,
+.page-grade footer a,
+.page-subject footer a,
+.page-lesson footer a,
+.page-parent footer a {
+    color: var(--sea-text);
+    text-decoration: none;
+}
+
+footer a:focus-visible {
+    outline-color: var(--paper-hi);
+}
+
+.eye {
+    position: relative;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--paper-hi);
+    overflow: hidden;
+    display: inline-block;
+    flex: 0 0 auto;
+}
+
+.eye::after {
+    content: "";
+    position: absolute;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--ink);
+    top: 0.45rem;
+    left: 0.2rem;
+    animation: look 9s ease-in-out infinite;
+}
+
+@keyframes look {
+    0%,
+    55% { transform: translateX(0); }
+    62%,
+    92% { transform: translateX(0.65rem); }
+    100% { transform: translateX(0); }
+}
+
+@media (max-width: 700px) {
+    .top-nav {
+        padding: 0.35rem 1rem;
     }
 
-    .weekly-overview {
-        padding: 5rem 2rem;
+    main {
+        padding: 1.25rem 1rem 2.75rem;
+    }
+
+    header h1 {
+        letter-spacing: 0.045em;
+    }
+
+    .page-home header h1 {
+        letter-spacing: 0.08em;
+        font-size: 2.15rem;
+    }
+
+    .tagline {
+        letter-spacing: 0.1em;
+    }
+
+    .structure-flow {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+
+    .grade-stats {
+        gap: 1.25rem;
+    }
+
+    .stage {
+        height: 12.5rem;
+    }
+
+    .lesson-day,
+    .week-intro,
+    .teacher-orientation,
+    .week-card {
+        padding: 1.15rem 1rem;
     }
 }
 
-/* Desktop: 3 columns */
-@media (min-width: 1024px) {
-    .week-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2rem;
+@media (min-width: 800px) {
+    .day-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1100px) {
+    .page-lesson .day-links {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    .weekly-overview h3 {
-        font-size: 2.5rem;
+    .eye::after,
+    .nav-link,
+    .week-link,
+    .day-links li a,
+    a.grade-card,
+    a.subject-card {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media (prefers-contrast: more) {
+    body::before,
+    footer::before {
+        display: none;
     }
 
-    .section-intro {
-        font-size: 1.2rem;
+    .grade-card,
+    .subject-card,
+    .week-card,
+    .lesson-day,
+    .week-intro,
+    .week-entry,
+    .phase,
+    .principle {
+        outline: 2px solid var(--ink);
+    }
+}
+
+@media print {
+    body::before,
+    footer::before,
+    .stage,
+    .spot,
+    .footer-gaze,
+    .subject-icon {
+        display: none !important;
     }
 
+    body,
+    footer {
+        background: var(--paper-white);
+        color: var(--ink);
+    }
+
+    .grade-card,
+    .subject-card,
+    .week-card,
+    .lesson-day,
+    .week-intro,
     .week-entry {
-        padding: 2rem;
-    }
-}
-
-/* Mobile accessibility: ensure touch targets are large enough */
-@media (max-width: 767px) {
-    .week-entry {
-        min-height: 120px;
-        padding: 1.5rem;
+        box-shadow: none;
+        border: 1px solid var(--bark);
     }
 
-    .week-entry h4 {
-        font-size: 1.2rem;
-    }
-
-    .week-entry p {
-        font-size: 0.95rem;
+    a,
+    header h1 {
+        color: var(--ink);
     }
 }
