@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 206">
+  <title>Counting ten stones</title>
+  <defs>
+    <filter id="inkP" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4.5" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.1" numOctaves="2" seed="4" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.45 1.58" result="mm"/>
+      <feComposite in="d" in2="mm" operator="in"/>
+    </filter>
+    <filter id="blotP" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.055" numOctaves="3" seed="9" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 1.25 -0.55" result="bb"/>
+      <feComposite in="bb" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="inkBird" x="-16%" y="-8%" width="132%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="15" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="6" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.6" result="mm"/>
+      <feComposite in="d" in2="mm" operator="in"/>
+    </filter>
+    <filter id="blotBird" x="-16%" y="-8%" width="132%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.06" numOctaves="3" seed="12" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 1.2 -0.5" result="bb"/>
+      <feComposite in="bb" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="inkBug" x="-10%" y="-16%" width="120%" height="132%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="21" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="3" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.55" result="mm"/>
+      <feComposite in="d" in2="mm" operator="in"/>
+    </filter>
+    <filter id="blotBug" x="-10%" y="-16%" width="120%" height="132%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025 0.05" numOctaves="2" seed="18" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.15  0 0 0 0 0.11  0 0 0 0 0.06  0 0 0 1.15 -0.48" result="bb"/>
+      <feComposite in="bb" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="inkStones" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="33" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="2.2" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="7" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="mm"/>
+      <feComposite in="d" in2="mm" operator="in"/>
+    </filter>
+    <filter id="inkMark" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="31" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="2" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.35" result="mm"/>
+      <feComposite in="d" in2="mm" operator="in"/>
+    </filter>
+  </defs>
+
+  <path fill="#271e17" d="M8 192 C180 189 360 194 650 191 L650 194 C360 197 180 193 8 195 Z"/>
+
+  <g transform="translate(2,106) scale(0.58)">
+    <g filter="url(#inkP)">
+      <path fill="#7c5f46" d="M24 142 C6 104 14 58 48 34 C74 16 108 18 128 42 C152 70 156 112 132 142 Z"/>
+    </g>
+    <g filter="url(#blotP)">
+      <path fill="#000000" d="M24 142 C6 104 14 58 48 34 C74 16 108 18 128 42 C152 70 156 112 132 142 Z"/>
+    </g>
+    <circle cx="104" cy="62" r="8" fill="#fcf6e0"/>
+    <circle cx="107.4" cy="62.6" r="3.5" fill="#271e17"/>
+    <circle cx="124" cy="58" r="8" fill="#fcf6e0"/>
+    <circle cx="127.4" cy="58.6" r="3.5" fill="#271e17"/>
+  </g>
+
+  <g filter="url(#inkStones)" fill="#7c5f46">
+    <ellipse cx="112" cy="179" rx="13" ry="11"/>
+    <ellipse cx="148" cy="180" rx="12.2" ry="10.2"/>
+    <ellipse cx="184" cy="179" rx="13.2" ry="11"/>
+    <ellipse cx="220" cy="180" rx="12.4" ry="10.4"/>
+    <ellipse cx="256" cy="179" rx="13" ry="11"/>
+    <ellipse cx="292" cy="180" rx="12.6" ry="10.6"/>
+    <ellipse cx="328" cy="179" rx="13.2" ry="11"/>
+    <ellipse cx="364" cy="180" rx="12.2" ry="10.2"/>
+    <ellipse cx="400" cy="179" rx="13" ry="10.8"/>
+    <ellipse cx="436" cy="180" rx="12.4" ry="10.4"/>
+  </g>
+
+  <g transform="translate(468,148)">
+    <path filter="url(#inkMark)" fill="#e8524a" d="M18 2 L36 42 L0 42 Z"/>
+  </g>
+
+  <g transform="translate(548,90) scale(0.46)">
+    <g filter="url(#inkBird)">
+      <path fill="#7f7855" d="M18 216 C16 160 8 108 2 46 C16 86 22 150 26 216 Z"/>
+      <path fill="#533a28" d="M46 216 C42 168 34 124 24 86 C40 112 50 160 56 216 Z"/>
+      <path fill="#7c5f46" d="M52 168 C62 120 74 74 86 40 C98 78 92 140 82 216 L58 216 C68 156 62 124 52 168 Z"/>
+      <ellipse cx="92" cy="34" rx="18" ry="14" fill="#533a28"/>
+    </g>
+    <g filter="url(#blotBird)">
+      <ellipse cx="92" cy="34" rx="18" ry="14" fill="#000000"/>
+    </g>
+    <circle cx="88" cy="32" r="5.2" fill="#fcf6e0"/>
+    <circle cx="85.6" cy="32.4" r="2.3" fill="#271e17"/>
+    <circle cx="100" cy="31" r="5.2" fill="#fcf6e0"/>
+    <circle cx="97.6" cy="31.4" r="2.3" fill="#271e17"/>
+  </g>
+
+  <g transform="translate(640,166) scale(-0.26,0.26)">
+    <g filter="url(#inkBug)">
+      <path fill="#5c523e" d="M18 62 C16 30 48 14 96 16 C150 18 186 36 184 64 C180 88 140 96 96 94 C48 92 20 86 18 62 Z"/>
+      <path fill="#957a5d" d="M96 20 C98 20 104 38 104 58 C104 80 98 90 96 90 C94 90 88 80 88 58 C88 38 94 20 96 20 Z"/>
+    </g>
+    <g filter="url(#blotBug)">
+      <path fill="#000000" d="M18 62 C16 30 48 14 96 16 C150 18 186 36 184 64 C180 88 140 96 96 94 C48 92 20 86 18 62 Z"/>
+    </g>
+    <g stroke="#271e17" stroke-width="2.2" stroke-linecap="round" opacity="0.7" fill="none">
+      <path d="M48 78 L36 92"/>
+      <path d="M70 84 L62 98"/>
+      <path d="M128 84 L136 98"/>
+      <path d="M150 76 L164 90"/>
+    </g>
+    <circle cx="150" cy="42" r="6.5" fill="#fcf6e0"/>
+    <circle cx="152.8" cy="42.4" r="2.8" fill="#271e17"/>
+    <circle cx="166" cy="40" r="6.5" fill="#fcf6e0"/>
+    <circle cx="168.8" cy="40.4" r="2.8" fill="#271e17"/>
+  </g>
+</svg>
