@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 140">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="48" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="10" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.52" result="mm"/>
+      <feComposite in="d" in2="mm" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)">
+    <path fill="#7c5f46" d="M8 132 C4 96 16 70 36 62 C54 54 70 78 68 132 Z"/>
+    <path fill="#533a28" d="M86 132 C84 78 90 28 98 12 C108 36 112 86 108 132 Z"/>
+    <ellipse cx="104" cy="18" rx="12" ry="10" fill="#533a28"/>
+  </g>
+  <circle cx="46" cy="84" r="5" fill="#fcf6e0"/>
+  <circle cx="48" cy="84.4" r="2.2" fill="#271e17"/>
+  <circle cx="58" cy="82" r="5" fill="#fcf6e0"/>
+  <circle cx="60" cy="82.4" r="2.2" fill="#271e17"/>
+  <circle cx="100" cy="16" r="3.6" fill="#fcf6e0"/>
+  <circle cx="101.4" cy="16.3" r="1.6" fill="#271e17"/>
+  <circle cx="109" cy="15.5" r="3.6" fill="#fcf6e0"/>
+  <circle cx="110.4" cy="15.8" r="1.6" fill="#271e17"/>
+</svg>
