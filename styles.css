@@ -343,6 +343,28 @@ header h1 {
     text-align: right;
 }
 
+.stage.stage-count {
+    height: auto;
+    max-width: 40rem;
+}
+
+.stage.stage-count .count-scene {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.stage.stage-count .hand-note {
+    position: static;
+    display: block;
+    max-width: 34rem;
+    margin: 0.35rem auto 0;
+    text-align: center;
+    font-size: clamp(1.25rem, 3.2vw, 1.5rem);
+    line-height: 1.35;
+    color: var(--bark);
+}
+
 .subject-icon {
     width: 4.75rem;
     height: 3.15rem;
