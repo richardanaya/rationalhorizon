@@ -1025,6 +1025,8 @@ a.week-entry:hover {
 .lesson-materials,
 .lesson-procedure,
 .lesson-assessment,
+.lesson-writing,
+.lesson-mastery,
 .supplemental-resources,
 .materials-substitutions,
 .extension-activities {
@@ -1035,6 +1037,8 @@ a.week-entry:hover {
 .lesson-materials h3,
 .lesson-procedure h3,
 .lesson-assessment h3,
+.lesson-writing h3,
+.lesson-mastery h3,
 .supplemental-resources h3,
 .materials-substitutions h4,
 .extension-activities h4 {
@@ -1085,11 +1089,21 @@ a.week-entry:hover {
     margin-bottom: 0.4rem;
 }
 
-.lesson-assessment {
+.lesson-assessment,
+.lesson-writing,
+.lesson-mastery {
     background: #f4ead4;
     padding: 1rem 1.1rem;
     border: 0;
     border-radius: var(--radius);
+}
+
+.lesson-writing {
+    background: var(--paper-lo);
+}
+
+.lesson-mastery {
+    background: var(--clay-wash);
 }
 
 .supplemental-resources {
