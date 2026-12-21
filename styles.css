@@ -177,7 +177,8 @@ img {
 }
 
 .home-logo,
-.about-link {
+.about-link,
+.media-link {
     text-decoration: none;
     color: var(--ink);
     font-family: var(--font-display);
@@ -195,13 +196,21 @@ img {
     letter-spacing: 0.22em;
 }
 
-.about-link {
+.about-link,
+.media-link {
     font-size: 0.95rem;
     padding: 0 0.4rem;
 }
 
+.about-link {
+    margin-left: auto;
+}
+
 .home-logo:hover,
-.about-link:hover {
+.about-link:hover,
+.media-link:hover,
+.about-link[aria-current="page"],
+.media-link[aria-current="page"] {
     color: var(--hat-red-ink);
 }
 
@@ -495,7 +504,9 @@ a {
 .page-lesson .supplemental-resources a,
 .page-lesson .library-books a,
 .page-lesson .youtube-resources a,
-.page-parent .about-content a {
+.page-parent .about-content a,
+.page-parent .media-content a:not(.nav-link),
+.page-parent .media-entry a {
     text-decoration: underline;
 }
 
@@ -554,6 +565,7 @@ a {
 .curriculum-philosophy,
 .curriculum-structure,
 .about-content,
+.media-content,
 .grade-overview,
 .subject-overview,
 .weekly-structure,
@@ -566,6 +578,7 @@ a {
 .hero p,
 .grade-overview > p,
 .about-content > p,
+.media-content > p,
 .subject-overview > p {
     max-width: 62ch;
 }
@@ -1201,6 +1214,74 @@ a.week-entry:hover {
     margin-top: 2rem;
 }
 
+/* Media page — parent register, reusable lecture cards */
+
+.media-entry {
+    background: var(--paper-hi);
+    color: inherit;
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
+    padding: 1.5rem 1.35rem 1.35rem;
+    margin: 1.25rem 0 0;
+    border: 0;
+}
+
+.media-entry h3 {
+    font-family: var(--font-parent);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--bark);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin-bottom: 0.45rem;
+}
+
+.media-entry h4 {
+    margin-top: 1.35rem;
+}
+
+.media-meta,
+.media-timestamps {
+    color: var(--bark);
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+.media-timestamps {
+    margin-bottom: 1rem;
+}
+
+.timestamp-link {
+    white-space: nowrap;
+}
+
+.media-takeaways {
+    padding-left: 1.35rem;
+    margin: 0.6rem 0 1rem;
+}
+
+.media-takeaways li {
+    margin-bottom: 0.85rem;
+    line-height: 1.6;
+    padding-left: 0.2rem;
+}
+
+.media-kitchen {
+    background: var(--paper-lo);
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius);
+    margin-top: 1.35rem;
+}
+
+.media-kitchen h4 {
+    margin-top: 0;
+}
+
+.media-kitchen p:last-child {
+    margin-bottom: 0;
+}
+
 /* Night band */
 
 footer {
@@ -1346,8 +1427,15 @@ footer a:focus-visible {
     .lesson-day,
     .week-intro,
     .teacher-orientation,
-    .week-card {
+    .week-card,
+    .media-entry {
         padding: 1.15rem 1rem;
+    }
+
+    .about-link,
+    .media-link {
+        letter-spacing: 0.12em;
+        padding: 0 0.25rem;
     }
 }
 
@@ -1391,6 +1479,8 @@ footer a:focus-visible {
     .lesson-day,
     .week-intro,
     .week-entry,
+    .media-entry,
+    .media-kitchen,
     .phase,
     .principle {
         outline: 2px solid var(--ink);
@@ -1418,7 +1508,9 @@ footer a:focus-visible {
     .week-card,
     .lesson-day,
     .week-intro,
-    .week-entry {
+    .week-entry,
+    .media-entry,
+    .media-kitchen {
         box-shadow: none;
         border: 1px solid var(--bark);
     }
