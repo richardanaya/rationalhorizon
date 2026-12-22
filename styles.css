@@ -1399,6 +1399,60 @@ footer a:focus-visible {
     100% { transform: translateX(0); }
 }
 
+/* Printable workbook links on the Grade 1 page */
+
+.workbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.workbook-subject {
+    background: var(--paper-hi);
+    padding: 1.25rem 1.3rem 1.1rem;
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
+}
+
+.workbook-subject h4 {
+    font-family: var(--font-parent);
+    font-weight: 600;
+    color: var(--bark);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+.workbook-subject h4 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.workbook-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.workbook-list li {
+    margin: 0;
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--paper-lo);
+}
+
+.workbook-list a {
+    display: inline-block;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    line-height: 1.5;
+    padding: 0.2rem 0;
+}
+
+.workbook-list a:hover {
+    color: var(--bark);
+}
+
 @media (max-width: 700px) {
     .top-nav {
         padding: 0.35rem 1rem;
