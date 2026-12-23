@@ -1,0 +1,13 @@
+beautiful-paragraph
+https://github.com/richardanaya/beautiful-paragraph
+Vendored build: beautiful-paragraph.js (Pretext bundled in)
+License: MIT — see LICENSE-beautiful-paragraph.txt
+
+This file is a self-contained ES module built from beautiful-paragraph 0.1.0
+with `npm install && npm run build`. The Rational Horizon site loads it as a
+static asset and does not include a package.json or a build step.
+
+Pretext (@chenglou/pretext)
+https://github.com/chenglou/pretext
+Bundled inside beautiful-paragraph.js
+License: MIT — see LICENSE-pretext.txt
