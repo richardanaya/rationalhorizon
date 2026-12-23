@@ -1399,6 +1399,29 @@ footer a:focus-visible {
     100% { transform: translateX(0); }
 }
 
+/* Printable workbook callout on parent pages */
+
+.workbook-callout {
+    background: var(--paper-hi);
+    padding: 1.25rem 1.3rem 1.1rem;
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
+    margin: 1.5rem 0 0;
+}
+
+.workbook-callout h3,
+.workbook-callout h2 {
+    margin-bottom: 0.5rem;
+}
+
+.workbook-callout p {
+    max-width: 62ch;
+}
+
+.workbook-callout p + p {
+    margin-top: 0.75rem;
+}
+
 /* Printable workbook links on the Grade 1 page */
 
 .workbook-grid {
