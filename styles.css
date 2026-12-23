@@ -1634,6 +1634,42 @@ footer a:focus-visible {
     margin-bottom: 2.25rem;
 }
 
+.page-home .home-explainer {
+    margin-bottom: 2.5rem;
+}
+
+.explainer-frame {
+    margin: 0.9rem 0 0.7rem;
+    background: var(--paper-hi);
+    border: 1px solid color-mix(in srgb, var(--bark) 22%, var(--paper-lo));
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
+    overflow: hidden;
+}
+
+.explainer-frame video {
+    display: block;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    height: auto;
+    background: var(--paper-lo);
+    vertical-align: top;
+}
+
+.explainer-fallback {
+    margin: 0;
+    font-family: var(--font-read);
+    font-size: 1.02rem;
+    line-height: 1.45;
+}
+
+.explainer-fallback a,
+.explainer-frame a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
 .rhythm-strip {
     list-style: none;
     padding: 0;
@@ -1798,6 +1834,14 @@ footer a:focus-visible {
         left: 1.15rem;
         bottom: -0.95rem;
     }
+
+    .explainer-frame {
+        margin-top: 0.75rem;
+    }
+
+    .explainer-fallback {
+        font-size: 0.98rem;
+    }
 }
 
 @media (max-width: 700px) {
@@ -1912,7 +1956,8 @@ footer a:focus-visible {
     .media-entry,
     .media-kitchen,
     .phase,
-    .principle {
+    .principle,
+    .explainer-frame {
         outline: 2px solid var(--ink);
     }
 }
@@ -1940,7 +1985,8 @@ footer a:focus-visible {
     .week-intro,
     .week-entry,
     .media-entry,
-    .media-kitchen {
+    .media-kitchen,
+    .explainer-frame {
         box-shadow: none;
         border: 1px solid var(--bark);
     }
