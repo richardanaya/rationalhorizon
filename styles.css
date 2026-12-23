@@ -1422,6 +1422,32 @@ footer a:focus-visible {
     margin-top: 0.75rem;
 }
 
+/* Whole-subject PDF bundles at the top of Grade 1 pages */
+.subject-bundles {
+    margin-bottom: 2.25rem;
+}
+
+.subject-bundles ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.6rem 0 0;
+}
+
+.subject-bundles li {
+    margin: 0.4rem 0;
+}
+
+.subject-bundles a,
+.subject-bundle a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.subject-bundle {
+    margin: 0 0 1.5rem;
+}
+
 /* Printable workbook links on the Grade 1 page */
 
 .workbook-grid {
