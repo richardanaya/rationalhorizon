@@ -177,6 +177,7 @@ img {
 }
 
 .home-logo,
+.home-link,
 .grade-link,
 .about-link,
 .media-link {
@@ -206,6 +207,7 @@ img {
     letter-spacing: 0.22em;
 }
 
+.home-link,
 .grade-link,
 .about-link,
 .media-link {
@@ -214,9 +216,11 @@ img {
 }
 
 .home-logo:hover,
+.home-link:hover,
 .grade-link:hover,
 .about-link:hover,
 .media-link:hover,
+.home-link[aria-current="page"],
 .grade-link[aria-current="page"],
 .about-link[aria-current="page"],
 .media-link[aria-current="page"] {
@@ -418,8 +422,17 @@ section {
     margin-bottom: 3.5rem;
 }
 
-p {
+p,
+b-p {
     margin: 0 0 1rem;
+}
+
+/* <b-p> is inline until the module upgrades it. Match <p> before and after typesetting. */
+b-p {
+    display: block;
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
 }
 
 h2 {
@@ -431,6 +444,13 @@ h2 {
     line-height: 1.25;
     color: var(--bark);
     margin: 0 0 1rem;
+}
+
+h2 + p,
+h2 + b-p,
+h3 + p,
+h3 + b-p {
+    margin-top: 0.15rem;
 }
 
 h3 {
@@ -593,15 +613,22 @@ a {
 }
 
 .hero p,
+.hero b-p,
 .grade-overview > p,
+.grade-overview > b-p,
 .about-content > p,
+.about-content > b-p,
 .media-content > p,
-.subject-overview > p {
+.media-content > b-p,
+.subject-overview > p,
+.subject-overview > b-p {
     max-width: 62ch;
 }
 
 .page-home .hero p,
-.page-grade .grade-overview > p {
+.page-home .hero b-p,
+.page-grade .grade-overview > p,
+.page-grade .grade-overview > b-p {
     font-family: var(--font-read);
     font-size: 1.3rem;
     line-height: 1.55;
@@ -721,7 +748,9 @@ a.week-entry:hover {
 }
 
 .grade-card p,
-.subject-card p {
+.grade-card b-p,
+.subject-card p,
+.subject-card b-p {
     font-family: var(--font-read);
     font-size: 1.1rem;
     line-height: 1.5;
@@ -730,16 +759,23 @@ a.week-entry:hover {
 }
 
 .phase p,
+.phase b-p,
 .principle p,
+.principle b-p,
 .point p,
+.point b-p,
 .day-structure p,
+.day-structure b-p,
 .grade-band p,
-.week-entry p {
+.grade-band b-p,
+.week-entry p,
+.week-entry b-p {
     color: var(--ink);
     margin-bottom: 0.75rem;
 }
 
-.week-entry p {
+.week-entry p,
+.week-entry b-p {
     margin-bottom: 0;
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -815,6 +851,7 @@ a.week-entry:hover {
 
 .coming-soon h4,
 .coming-soon p,
+.coming-soon b-p,
 .coming-soon .duration {
     color: var(--fur);
 }
@@ -849,6 +886,7 @@ a.week-entry:hover {
 }
 
 .week-card p,
+.week-card b-p,
 .week-goal,
 .week-summary {
     color: var(--ink);
@@ -871,7 +909,8 @@ a.week-entry:hover {
 
 .week-card.no-content h5,
 .week-card.no-content h3,
-.week-card.no-content p {
+.week-card.no-content p,
+.week-card.no-content b-p {
     color: var(--fur);
 }
 
@@ -1268,6 +1307,11 @@ a.week-entry:hover {
     margin-bottom: 0.45rem;
 }
 
+.media-entry b-p {
+    margin-bottom: 0;
+    max-width: 62ch;
+}
+
 .media-entry h4 {
     margin-top: 1.35rem;
 }
@@ -1339,7 +1383,7 @@ footer::before {
 footer p,
 footer .footer-gaze {
     position: relative;
-    max-width: 40rem;
+    max-width: 46rem;
     margin: 0.35rem auto;
     font-family: var(--font-read);
     font-size: 1.05rem;
@@ -1431,11 +1475,15 @@ footer a:focus-visible {
     margin-bottom: 0.5rem;
 }
 
-.workbook-callout p {
+.workbook-callout p,
+.workbook-callout b-p {
     max-width: 62ch;
 }
 
-.workbook-callout p + p {
+.workbook-callout p + p,
+.workbook-callout b-p + b-p,
+.workbook-callout p + b-p,
+.workbook-callout b-p + p {
     margin-top: 0.75rem;
 }
 
@@ -1548,7 +1596,8 @@ footer a:focus-visible {
     padding-top: 0.4rem;
 }
 
-.page-home .hero p {
+.page-home .hero p,
+.page-home .hero b-p {
     margin-bottom: 0.6rem;
 }
 
@@ -1581,6 +1630,64 @@ footer a:focus-visible {
     background: var(--hat-red-deep);
 }
 
+.page-home .home-rhythm {
+    margin-bottom: 2.25rem;
+}
+
+.rhythm-strip {
+    list-style: none;
+    padding: 0;
+    margin: 0.15rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.rhythm-step {
+    position: relative;
+    background: var(--paper-hi);
+    color: var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 0 0.35rem 0 var(--paper-lo);
+    padding: 1.05rem 1.05rem 1rem;
+}
+
+.rhythm-step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 1.15rem;
+    right: -0.72rem;
+    z-index: 1;
+    color: var(--clay);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+.rhythm-scale {
+    margin: 0 0 0.2rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hat-red-ink);
+}
+
+.rhythm-step h4 {
+    margin: 0 0 0.45rem;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+}
+
+.rhythm-step p:last-child {
+    margin: 0;
+    font-family: var(--font-read);
+    font-size: 1.02rem;
+    line-height: 1.45;
+    color: var(--ink);
+}
+
 .home-subject-list,
 .year-lines {
     list-style: none;
@@ -1601,7 +1708,9 @@ footer a:focus-visible {
 }
 
 .how-we-teach p,
-.coming-later p {
+.how-we-teach b-p,
+.coming-later p,
+.coming-later b-p {
     max-width: 62ch;
 }
 
@@ -1618,7 +1727,8 @@ footer a:focus-visible {
     align-items: center;
 }
 
-.week-detail p {
+.week-detail p,
+.week-detail b-p {
     margin-top: 0.65rem;
 }
 
@@ -1626,11 +1736,13 @@ footer a:focus-visible {
     margin: 0 0 1.5rem;
 }
 
-.year-subject p {
+.year-subject p,
+.year-subject b-p {
     max-width: 68ch;
 }
 
-.literature-books p {
+.literature-books p,
+.literature-books b-p {
     max-width: 62ch;
 }
 
@@ -1664,9 +1776,27 @@ footer a:focus-visible {
         letter-spacing: 0.08em;
     }
 
-    .page-home .hero p {
+    .page-home .hero p,
+    .page-home .hero b-p {
         font-size: 1.08rem;
         line-height: 1.45;
+    }
+
+    .rhythm-strip {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+    }
+
+    .rhythm-step {
+        padding: 1rem 1rem 0.95rem;
+    }
+
+    .rhythm-step:not(:last-child)::after {
+        content: "↓";
+        top: auto;
+        right: auto;
+        left: 1.15rem;
+        bottom: -0.95rem;
     }
 }
 
@@ -1717,12 +1847,25 @@ footer a:focus-visible {
         padding: 1.15rem 1rem;
     }
 
+    .home-link,
     .grade-link,
     .about-link,
     .media-link {
         letter-spacing: 0.12em;
         padding: 0 0.25rem;
         font-size: 0.82rem;
+    }
+
+    .week-link {
+        width: 100%;
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+        white-space: nowrap;
+        font-size: 1.05rem;
+    }
+
+    .workbook-list a {
+        line-height: 1.45;
     }
 }
 
