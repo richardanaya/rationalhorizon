@@ -568,6 +568,14 @@ a {
     background: #d4cbb4;
 }
 
+.nav-link .link-arrow,
+.week-link .link-arrow {
+    display: inline-block;
+    line-height: 1;
+    font-size: 1.05em;
+    transform: translateY(-0.08em);
+}
+
 /* Layout pieces that used to be white cards */
 
 .hero,
