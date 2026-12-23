@@ -177,6 +177,7 @@ img {
 }
 
 .home-logo,
+.grade-link,
 .about-link,
 .media-link {
     text-decoration: none;
@@ -190,25 +191,33 @@ img {
     align-items: center;
 }
 
+.nav-links {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem 0.35rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
 .home-logo {
     font-weight: 300;
     font-size: 1.35rem;
     letter-spacing: 0.22em;
 }
 
+.grade-link,
 .about-link,
 .media-link {
     font-size: 0.95rem;
     padding: 0 0.4rem;
 }
 
-.about-link {
-    margin-left: auto;
-}
-
 .home-logo:hover,
+.grade-link:hover,
 .about-link:hover,
 .media-link:hover,
+.grade-link[aria-current="page"],
 .about-link[aria-current="page"],
 .media-link[aria-current="page"] {
     color: var(--hat-red-ink);
@@ -1502,6 +1511,157 @@ footer a:focus-visible {
     color: var(--bark);
 }
 
+/* Shorter main pages */
+
+.page-home header {
+    padding-top: 0.15rem;
+}
+
+.page-home .tagline {
+    margin-top: 0.15rem;
+}
+
+.page-home .stage-line {
+    margin-top: 0.35rem;
+    font-size: 1.2rem;
+}
+
+.page-home .stage.stage-count {
+    max-width: 22rem;
+    margin-top: 0.2rem;
+}
+
+.page-home .stage.stage-count .hand-note {
+    font-size: 1.15rem;
+    margin-top: 0.15rem;
+}
+
+.page-home main {
+    padding-top: 0.4rem;
+}
+
+.page-home .hero p {
+    margin-bottom: 0.6rem;
+}
+
+.page-home .hero {
+    margin-bottom: 2.25rem;
+}
+
+.page-home .hero h2 {
+    margin-bottom: 0.65rem;
+}
+
+.print-cta-wrap {
+    margin: 0.35rem 0 0;
+}
+
+.print-cta {
+    margin-top: 0.35rem;
+    color: var(--paper-hi);
+}
+
+.print-cta::before {
+    background: var(--hat-red);
+}
+
+.print-cta:hover {
+    color: var(--paper-hi);
+}
+
+.print-cta:hover::before {
+    background: var(--hat-red-deep);
+}
+
+.home-subject-list,
+.year-lines {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0;
+}
+
+.home-subject-list li,
+.year-lines li {
+    margin: 0 0 0.7rem;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.home-subject-list a,
+.year-lines a {
+    font-weight: 700;
+}
+
+.how-we-teach p,
+.coming-later p {
+    max-width: 62ch;
+}
+
+.week-detail {
+    margin-top: 0.85rem;
+}
+
+.week-detail summary {
+    cursor: pointer;
+    font-family: var(--font-read);
+    color: var(--bark);
+    min-height: 2.4rem;
+    display: flex;
+    align-items: center;
+}
+
+.week-detail p {
+    margin-top: 0.65rem;
+}
+
+.year-subject {
+    margin: 0 0 1.5rem;
+}
+
+.year-subject p {
+    max-width: 68ch;
+}
+
+.literature-books p {
+    max-width: 62ch;
+}
+
+@media (max-width: 700px) {
+    .page-home .top-nav {
+        padding-top: 0.15rem;
+        padding-bottom: 0.15rem;
+    }
+
+    .page-home .stage.stage-count {
+        max-width: 15.5rem;
+    }
+
+    .page-home header h1 {
+        font-size: 1.7rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .page-home .tagline {
+        font-size: 0.78rem;
+        line-height: 1.35;
+    }
+
+    .page-home .stage-line {
+        margin-top: 0.25rem;
+        font-size: 1.05rem;
+    }
+
+    .page-home .hero h2 {
+        font-size: 1.2rem;
+        letter-spacing: 0.08em;
+    }
+
+    .page-home .hero p {
+        font-size: 1.08rem;
+        line-height: 1.45;
+    }
+}
+
 @media (max-width: 700px) {
     .top-nav {
         padding: 0.35rem 1rem;
@@ -1549,10 +1709,12 @@ footer a:focus-visible {
         padding: 1.15rem 1rem;
     }
 
+    .grade-link,
     .about-link,
     .media-link {
         letter-spacing: 0.12em;
         padding: 0 0.25rem;
+        font-size: 0.82rem;
     }
 }
 
